@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隋唐 · The Sui and Tang Dynasties</title>
+<meta name="description" content="Reunification and the Golden Age of Chinese Civilisation, 581–907 AD — a visual chapter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+SC:wght@400;700;900&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#efe3c8; --paper2:#e4d3ae; --ink:#2b2118; --ink-soft:#5a4a39;
+  --cinnabar:#a83224; --gold:#b08a3e; --night:#1b1611;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:"Cormorant Garamond", "Noto Serif SC", Georgia, serif;
+  font-size:clamp(17px,1.25vw,20px); line-height:1.6;
+  overflow-x:hidden;
+}
+/* aged paper grain over everything */
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:50; opacity:.35; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .2 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+body::after{ /* vignette */
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:49;
+  background:radial-gradient(ellipse at center, transparent 55%, rgba(60,35,10,.28) 100%);
+}
+img{display:block;width:100%;height:100%;object-fit:cover;filter:sepia(.18) saturate(.92) contrast(1.02)}
+.zh{font-family:"Noto Serif SC",serif}
+.brush{font-family:"Ma Shan Zheng","Noto Serif SC",serif;font-weight:400}
+
+/* ---------- seal ---------- */
+.seal{
+  display:inline-grid; place-items:center; width:3.2em; height:3.2em;
+  border:3px solid var(--cinnabar); color:var(--cinnabar); border-radius:4px;
+  font-family:"Noto Serif SC",serif; font-weight:900; font-size:1rem; line-height:1;
+  transform:rotate(-4deg); opacity:.88; letter-spacing:-.05em;
+  box-shadow:inset 0 0 0 2px rgba(168,50,36,.25);
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:100vh;min-height:560px;overflow:hidden;background:var(--night)}
+.hero img{position:absolute;inset:0;animation:drift 40s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.08) translateX(-2%)}to{transform:scale(1.18) translateX(2%)}}
+.hero::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(20,14,8,.15) 0%,rgba(20,14,8,.05) 40%,rgba(20,14,8,.75) 100%)}
+.hero-text{position:absolute;inset:auto 0 9vh 0;z-index:2;text-align:center;color:#f6ecd6;padding:0 6vw}
+.hero-text .kicker{letter-spacing:.4em;text-transform:uppercase;font-size:.8rem;opacity:.85}
+.hero-text h1{font-size:clamp(4rem,13vw,11rem);line-height:1;margin:.15em 0 .05em;
+  text-shadow:0 4px 30px rgba(0,0,0,.5);letter-spacing:.08em}
+.hero-text h2{font-weight:400;font-style:italic;font-size:clamp(1.3rem,2.6vw,2.2rem)}
+.hero-text .years{margin-top:1rem;letter-spacing:.3em;font-size:.95rem;color:#e9cf98}
+.scroll-cue{position:absolute;left:50%;bottom:2.2vh;z-index:3;transform:translateX(-50%);
+  color:#e9cf98;font-size:.75rem;letter-spacing:.3em;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+
+/* ---------- vertical side title ---------- */
+.vtitle{position:fixed;right:1.4vw;top:50%;transform:translateY(-50%);z-index:40;
+  writing-mode:vertical-rl;font-family:"Noto Serif SC";font-weight:700;letter-spacing:.6em;
+  color:var(--cinnabar);opacity:0;transition:opacity .6s;font-size:.95rem}
+.vtitle.on{opacity:.75}
+
+/* ---------- prologue ---------- */
+.prologue{max-width:46rem;margin:0 auto;padding:16vh 6vw 10vh;text-align:center}
+.prologue p{font-size:clamp(1.35rem,2.3vw,1.9rem);font-style:italic;color:var(--ink-soft)}
+.prologue .seal{margin-bottom:2rem}
+
+/* ---------- timeline ribbon ---------- */
+.ribbon{display:flex;gap:0;overflow-x:auto;padding:2.5rem 4vw 3rem;scrollbar-width:none;
+  border-top:1px solid rgba(90,74,57,.3);border-bottom:1px solid rgba(90,74,57,.3);background:var(--paper2)}
+.ribbon::-webkit-scrollbar{display:none}
+.ribbon a{flex:1 0 9.5rem;text-decoration:none;color:var(--ink);position:relative;padding:1.4rem .6rem 0;text-align:center}
+.ribbon a::before{content:"";position:absolute;top:.35rem;left:0;right:0;height:2px;background:var(--gold);opacity:.5}
+.ribbon a::after{content:"";position:absolute;top:0;left:50%;width:.8rem;height:.8rem;margin-left:-.4rem;
+  border-radius:50%;background:var(--paper2);border:2px solid var(--cinnabar)}
+.ribbon b{display:block;font-size:1.6rem;color:var(--cinnabar);font-weight:600}
+.ribbon span{font-size:.9rem;color:var(--ink-soft)}
+.ribbon a:hover b{text-decoration:underline}
+
+/* ---------- chapter divider ---------- */
+.era{padding:16vh 6vw 8vh;text-align:center}
+.era .big{font-size:clamp(6rem,20vw,16rem);line-height:.9;color:var(--ink);opacity:.9}
+.era .sub{letter-spacing:.45em;text-transform:uppercase;font-size:.85rem;color:var(--ink-soft);margin-top:1rem}
+
+/* ---------- panels ---------- */
+.panel{position:relative;margin:0 auto 14vh;max-width:1500px;padding:0 4vw}
+.frame{position:relative;overflow:hidden;border-radius:2px;
+  box-shadow:0 30px 60px -30px rgba(40,25,10,.55), 0 0 0 1px rgba(90,60,30,.25);
+  background:#3a2e22}
+.frame img{transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.frame:hover img{transform:scale(1.035)}
+.frame::after{content:"";position:absolute;inset:0;pointer-events:none;
+  box-shadow:inset 0 0 120px rgba(50,30,10,.45)}
+
+.wide .frame{aspect-ratio:16/9}
+.cinema .frame{aspect-ratio:21/9}
+.cap{display:grid;grid-template-columns:auto 1fr;gap:1.6rem;align-items:start;max-width:52rem;margin:2rem auto 0}
+.cap .date{font-size:clamp(2.4rem,4vw,3.6rem);line-height:1;color:var(--cinnabar);font-weight:600;white-space:nowrap}
+.cap h3{font-size:clamp(1.6rem,2.4vw,2.2rem);font-weight:600;line-height:1.15}
+.cap h3 .zh{font-size:.7em;color:var(--gold);margin-left:.4em;font-weight:700}
+.cap p{color:var(--ink-soft);margin-top:.4rem}
+
+/* overlay caption variant */
+.overlay .frame{aspect-ratio:16/9}
+.overlay .over{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:8% 5% 4%;color:#f6ecd6;
+  background:linear-gradient(0deg,rgba(18,12,6,.85),rgba(18,12,6,0))}
+.overlay .over h3{font-size:clamp(1.8rem,3.4vw,3.2rem);font-weight:600;line-height:1.1}
+.overlay .over h3 .zh{font-size:.6em;color:#e9cf98;margin-left:.4em}
+.overlay .over p{max-width:40rem;opacity:.9;margin-top:.4rem}
+.overlay .over .date{color:#e9cf98;letter-spacing:.3em;font-size:.85rem}
+
+/* split: image + text side by side */
+.split{display:grid;grid-template-columns:1.25fr 1fr;gap:5vw;align-items:center}
+.split.rev{grid-template-columns:1fr 1.25fr}
+.split.rev .frame{order:2}
+.split .frame{aspect-ratio:3/2}
+.split .txt h3{font-size:clamp(1.8rem,3vw,2.8rem);font-weight:600;line-height:1.1}
+.split .txt h3 .zh{display:block;font-size:.55em;color:var(--gold);margin-top:.3em}
+.split .txt .date{font-size:clamp(2.6rem,4vw,3.8rem);color:var(--cinnabar);font-weight:600;line-height:1}
+.split .txt p{color:var(--ink-soft);margin-top:1rem}
+.quote{font-style:italic;font-size:1.25em;border-left:3px solid var(--cinnabar);padding-left:1rem;margin-top:1.4rem;color:var(--ink)}
+
+/* triptych of portraits */
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2vw}
+.tri figure .frame{aspect-ratio:3/4}
+.tri figcaption{margin-top:1.1rem}
+.tri figcaption b{display:block;font-size:1.45rem;font-weight:600;line-height:1.15}
+.tri figcaption .zh{color:var(--gold);font-size:.95rem;font-weight:700}
+.tri figcaption p{color:var(--ink-soft);font-size:.95rem;margin-top:.3rem}
+
+/* parallel motif */
+.parallel{max-width:62rem;margin:0 auto 14vh;padding:0 6vw;display:grid;grid-template-columns:1fr auto 1fr;gap:2rem;align-items:center;text-align:center}
+.parallel .pair{font-size:clamp(2.8rem,6vw,5rem);line-height:1}
+.parallel .pair small{display:block;font-family:"Cormorant Garamond";font-size:1rem;color:var(--ink-soft);margin-top:.6rem;letter-spacing:.15em}
+.parallel .arrow{font-size:2rem;color:var(--cinnabar)}
+.parallel p{grid-column:1/-1;font-style:italic;font-size:1.3rem;color:var(--ink-soft);max-width:38rem;margin:1rem auto 0}
+
+/* numbers strip */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);max-width:1200px;margin:0 auto 14vh;padding:0 4vw;gap:2vw;text-align:center}
+.stats div{border-top:2px solid var(--gold);padding-top:1rem}
+.stats b{display:block;font-size:clamp(2.4rem,4.5vw,3.8rem);color:var(--cinnabar);font-weight:600;line-height:1}
+.stats span{font-size:.95rem;color:var(--ink-soft)}
+
+/* finale */
+.finale{position:relative;height:100vh;min-height:560px;overflow:hidden;background:var(--night);margin-top:6vh}
+.finale img{position:absolute;inset:0;animation:drift 50s ease-in-out infinite alternate-reverse}
+.finale::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,8,.65),rgba(20,14,8,.2) 45%,rgba(20,14,8,.8))}
+.finale .words{position:absolute;inset:0;z-index:2;display:grid;place-content:center;text-align:center;color:#f6ecd6;padding:0 8vw}
+.finale .words p{font-size:clamp(1.6rem,3.4vw,3rem);font-style:italic;line-height:1.3}
+.finale .words p + p{margin-top:.6em}
+.finale .words .brush{font-size:clamp(3rem,7vw,6rem);color:#e9cf98;margin-top:3rem;font-style:normal}
+
+footer{background:var(--night);color:#a9977c;text-align:center;padding:3rem 6vw;font-size:.85rem;letter-spacing:.05em}
+footer a{color:#e9cf98}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .hero img,.finale img{animation:none}
+}
+
+@media (max-width:820px){
+  .split,.split.rev{grid-template-columns:1fr;gap:1.6rem}
+  .split.rev .frame{order:0}
+  .tri{grid-template-columns:1fr;gap:3rem}
+  .stats{grid-template-columns:repeat(2,1fr);row-gap:2rem}
+  .cap{grid-template-columns:1fr;gap:.4rem}
+  .cinema .frame{aspect-ratio:16/9}
+  .overlay .frame{aspect-ratio:4/5}
+  .vtitle{display:none}
+  .parallel{grid-template-columns:1fr;gap:.5rem}
+  .parallel .arrow{transform:rotate(90deg)}
+}
+</style>
+</head>
+<body>
+
+<div class="vtitle" id="vtitle">隋唐史</div>
+
+<!-- HERO -->
+<header class="hero">
+  <img src="img/01-changan.jpg" alt="Chang'an at dusk, painted as an antique silk handscroll">
+  <div class="hero-text">
+    <div class="kicker">Chapter Four</div>
+    <h1 class="zh">隋 唐</h1>
+    <h2>The Sui and Tang Dynasties</h2>
+    <div class="years">581 — 907 AD</div>
+  </div>
+  <div class="scroll-cue">SCROLL ↓</div>
+</header>
+
+<section class="prologue reveal">
+  <div class="seal">隋唐</div>
+  <p>After nearly three centuries of division, one dynasty gathered the empire back together — and the next showed the world what a united China could become.</p>
+</section>
+
+<nav class="ribbon" aria-label="Timeline">
+  <a href="#sui"><b>581</b><span>Sui founded</span></a>
+  <a href="#sui"><b>589</b><span>China reunited</span></a>
+  <a href="#canal"><b>604</b><span>Grand Canal era</span></a>
+  <a href="#fall"><b>618</b><span>Tang founded</span></a>
+  <a href="#weishui"><b>626</b><span>Wei River pact</span></a>
+  <a href="#weishui"><b>630</b><span>Turks defeated</span></a>
+  <a href="#wencheng"><b>641</b><span>Wencheng to Tubo</span></a>
+  <a href="#wu"><b>690</b><span>Wu Zetian's Zhou</span></a>
+  <a href="#anshi"><b>755</b><span>An Lushan revolts</span></a>
+  <a href="#end"><b>907</b><span>Tang falls</span></a>
+</nav>
+
+<!-- ============ SUI ============ -->
+<div class="era reveal" id="sui">
+  <div class="big zh">隋</div>
+  <div class="sub">The Sui · 581–618</div>
+</div>
+
+<section class="panel wide reveal">
+  <div class="frame"><img loading="lazy" src="img/02-reunification.jpg" alt="Sui war fleet crossing the Yangtze toward Jiankang"></div>
+  <div class="cap">
+    <div class="date">589</div>
+    <div>
+      <h3>One Empire Again <span class="zh">統一</span></h3>
+      <p>Yang Jian — Emperor Wen — crossed the Yangtze and took Jiankang. North and south were united for the first time since 316.</p>
+    </div>
+  </div>
+</section>
+
+<section class="panel overlay reveal" id="canal">
+  <div class="frame">
+    <img loading="lazy" src="img/03-grand-canal.jpg" alt="Grain barges on the Grand Canal">
+    <div class="over">
+      <div class="date">EMPEROR YANG · 604–618</div>
+      <h3>The Grand Canal <span class="zh">大運河</span></h3>
+      <p>Old waterways linked into one artery, carrying southern rice to the northern capitals — a lifeline every later dynasty kept alive.</p>
+    </div>
+  </div>
+</section>
+
+<section class="panel reveal" id="fall">
+  <div class="split">
+    <div class="frame"><img loading="lazy" src="img/04-fall-of-sui.jpg" alt="An abandoned dragon barge at Jiangdu at twilight"></div>
+    <div class="txt">
+      <div class="date">618</div>
+      <h3>A Brief, Brilliant Dynasty <span class="zh">隋亡</span></h3>
+      <p>Forced labour and failed wars against Goguryeo broke the people's patience. Emperor Yang died at Jiangdu; his cousin Li Yuan founded the Tang.</p>
+    </div>
+  </div>
+</section>
+
+<section class="parallel reveal">
+  <div class="pair zh">秦 → 漢<small>QIN · HAN</small></div>
+  <div class="arrow">≈</div>
+  <div class="pair zh">隋 → 唐<small>SUI · TANG</small></div>
+  <p>A short-lived unifier lays the foundations; a long-lived successor builds the civilisation.</p>
+</section>
+
+<!-- ============ TANG ============ -->
+<div class="era reveal" id="tang">
+  <div class="big zh">唐</div>
+  <div class="sub">The Tang · 618–907</div>
+</div>
+
+<section class="panel reveal" id="zhenguan">
+  <div class="split rev">
+    <div class="frame" style="aspect-ratio:4/3"><img loading="lazy" src="img/05-taizong-court.jpg" alt="Emperor Taizong hearing a frank minister at court"></div>
+    <div class="txt">
+      <div class="date">626–649</div>
+      <h3>The Reign of Zhenguan <span class="zh">貞觀之治</span></h3>
+      <p>Emperor Taizong (Li Shimin) chose able ministers and welcomed criticism — above all from the blunt Wei Zheng. The Tang Code and imperial examinations took shape.</p>
+    </div>
+  </div>
+</section>
+
+<section class="panel cinema reveal" id="weishui">
+  <div class="frame"><img loading="lazy" src="img/06-wei-river.jpg" alt="Tang emperor and Turkic khan meet at the Wei River"></div>
+  <div class="cap">
+    <div class="date">626 → 630</div>
+    <div>
+      <h3>Patience, then Power <span class="zh">渭水之盟</span></h3>
+      <p>With Jieli Khan's cavalry near Chang'an, Taizong rode out and won a truce sealed with a white horse. Four years later, Li Jing's army crushed the Eastern Turks — and Taizong became the "Heavenly Khagan" <span class="zh">天可汗</span>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="panel reveal" id="wencheng">
+  <div class="split">
+    <div class="frame"><img loading="lazy" src="img/07-wencheng.jpg" alt="Princess Wencheng's caravan crossing to the Tibetan plateau"></div>
+    <div class="txt">
+      <div class="date">641</div>
+      <h3>Princess Wencheng <span class="zh">文成公主</span></h3>
+      <p>Sent across the mountains to marry Songtsen Gampo of Tubo, she carried Tang crafts and learning to Lhasa — a bridge built by diplomacy, not armies.</p>
+    </div>
+  </div>
+</section>
+
+<section class="panel overlay reveal" id="golden">
+  <div class="frame">
+    <img loading="lazy" src="img/08-silk-road.jpg" alt="Merchants and camels in the market of Chang'an">
+    <div class="over">
+      <div class="date">THE GOLDEN AGE</div>
+      <h3>Chang'an &amp; the Silk Road <span class="zh">絲綢之路</span></h3>
+      <p>One of the world's great cities — Persians, Sogdians, Koreans and Japanese trading silk, spices and ideas beneath its gates.</p>
+    </div>
+  </div>
+</section>
+
+<section class="stats reveal">
+  <div><b>289</b><span>years of Tang rule</span></div>
+  <div><b>3</b><span>teachings: Confucian, Daoist, Buddhist</span></div>
+  <div><b>1</b><span>empress who ruled in her own name</span></div>
+  <div><b>3</b><span>neighbours shaped by the Tang Code — Korea, Japan, Vietnam</span></div>
+</section>
+
+<section class="panel reveal" id="wu">
+  <div class="tri">
+    <figure>
+      <div class="frame"><img loading="lazy" src="img/09-li-bai.jpg" alt="A Tang poet raising his cup to the moon"></div>
+      <figcaption><b>The Poets</b><span class="zh">李白 · 杜甫 · 王維</span>
+        <p>Li Bai's moonlit freedom, Du Fu's compassion for the suffering, Wang Wei's painterly stillness.</p></figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><img loading="lazy" src="img/10-xuanzang.jpg" alt="A monk pilgrim crossing the desert"></div>
+      <figcaption><b>Xuanzang</b><span class="zh">玄奘 · 602–664</span>
+        <p>Walked to India for the sutras and spent his life translating them — later the seed of <i>Journey to the West</i>.</p></figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><img loading="lazy" src="img/11-wu-zetian.jpg" alt="An empress enthroned in an imperial hall"></div>
+      <figcaption><b>Wu Zetian</b><span class="zh">武則天 · r. 690–705</span>
+        <p>China's only woman to rule as emperor in her own right, proclaiming her own Zhou dynasty.</p></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="panel overlay reveal" id="anshi">
+  <div class="frame">
+    <img loading="lazy" src="img/12-an-lushan.jpg" alt="The Tang court fleeing along a mountain road">
+    <div class="over">
+      <div class="date">755 – 763</div>
+      <h3>The An Lushan Rebellion <span class="zh">安史之亂</span></h3>
+      <p>The court fled Chang'an. The rebellion was put down, but power slipped to regional governors — the golden age never returned.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FINALE -->
+<section class="finale" id="end">
+  <img loading="lazy" src="img/13-ruins.jpg" alt="Ruins of a Tang palace terrace at sunset">
+  <div class="words reveal">
+    <p>907 — the Tang falls; the Five Dynasties begin.</p>
+    <p>The Sui gave China back its unity.<br>The Tang gave that unity its grandeur.</p>
+    <div class="brush">盛世長存</div>
+  </div>
+</section>
+
+<footer>
+  Adapted from <i>Chapter Four: The Sui and Tang Dynasties 隋唐史</i> · Illustrations generated with Canva AI
+</footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const vt=document.getElementById('vtitle'), hero=document.querySelector('.hero');
+addEventListener('scroll',()=>vt.classList.toggle('on',scrollY>hero.offsetHeight*.8),{passive:true});
+</script>
+</body>
+</html>
